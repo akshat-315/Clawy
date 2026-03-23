@@ -1,0 +1,21 @@
+[Unit]
+Description=Clawy — Night Shift Claude
+After=network.target
+
+[Service]
+Type=simple
+# Change to your user
+User=akshat
+# Path to the clawy project
+WorkingDirectory=/opt/clawy
+ExecStart=/usr/bin/node dist/index.js
+Restart=on-failure
+RestartSec=10
+# Load env vars from .env file
+EnvironmentFile=/opt/clawy/.env
+# Keep the process running
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
